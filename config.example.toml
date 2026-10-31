@@ -85,6 +85,8 @@ message = "You're aico, my personal AI assistant.You're here to help me with my 
 #                      once this time is exceeded            (default: 1000)
 #   prefix_lines     - lines before the cursor sent by the editor (default: 256)
 #   suffix_lines     - lines after the cursor sent by the editor  (default: 64)
+#   extra_buffers    - other open buffers sent as context     (default: 8)
+#   extra_lines      - lines of each, around its cursor       (default: 128)
 #   candidates       - suggestions generated per request        (default: 1)
 #
 # default_profile may be omitted when exactly one profile is defined.

@@ -306,12 +306,14 @@ func (c *conn) initialize(params json.RawMessage) (any, error) {
 		Server:          clientInfo{Name: "aico", Version: c.server.opts.Version},
 		Methods:         []string{methodComplete},
 		Profile: profileInfo{
-			Name:        name,
-			Model:       profile.Model,
-			Endpoint:    profile.Endpoint,
-			PrefixLines: profile.PrefixLines,
-			SuffixLines: profile.SuffixLines,
-			Candidates:  profile.Candidates,
+			Name:         name,
+			Model:        profile.Model,
+			Endpoint:     profile.Endpoint,
+			PrefixLines:  profile.PrefixLines,
+			SuffixLines:  profile.SuffixLines,
+			ExtraBuffers: profile.ExtraBuffers,
+			ExtraLines:   profile.ExtraLines,
+			Candidates:   profile.Candidates,
 		},
 	}, nil
 }

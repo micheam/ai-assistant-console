@@ -142,7 +142,7 @@ func TestInitialize(t *testing.T) {
 			"protocol_version": 1,
 			"server": {"name": "aico", "version": "test"},
 			"methods": ["complete"],
-			"profile": {"name": "local", "model": "m-local", "endpoint": "http://127.0.0.1:8012/infill", "prefix_lines": 256, "suffix_lines": 64, "candidates": 2}
+			"profile": {"name": "local", "model": "m-local", "endpoint": "http://127.0.0.1:8012/infill", "prefix_lines": 256, "suffix_lines": 64, "extra_buffers": 8, "extra_lines": 128, "candidates": 2}
 		}`, resultJSON(t, r))
 	})
 

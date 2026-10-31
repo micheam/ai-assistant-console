@@ -25,6 +25,8 @@ t_max_prompt_ms = 300
 t_max_predict_ms = 800
 prefix_lines = 128
 suffix_lines = 32
+extra_buffers = 4
+extra_lines = 50
 candidates = 3
 `
 		conf, err := loadFromReader(strings.NewReader(src))
@@ -39,6 +41,8 @@ candidates = 3
 			TMaxPredictMS: 800,
 			PrefixLines:   128,
 			SuffixLines:   32,
+			ExtraBuffers:  4,
+			ExtraLines:    50,
 			Candidates:    3,
 		}, conf.Complete.Profiles["local"])
 	})
@@ -179,12 +183,14 @@ func TestCompleteProfile_WithDefaults(t *testing.T) {
 			TMaxPredictMS: DefaultCompleteTMaxPredictMS,
 			PrefixLines:   DefaultCompletePrefixLines,
 			SuffixLines:   DefaultCompleteSuffixLines,
+			ExtraBuffers:  DefaultCompleteExtraBuffers,
+			ExtraLines:    DefaultCompleteExtraLines,
 			Candidates:    DefaultCompleteCandidates,
 		}, got)
 	})
 
 	t.Run("keeps configured values", func(t *testing.T) {
-		p := CompleteProfile{Endpoint: "http://h/infill", NPredict: 1, TMaxPromptMS: 2, TMaxPredictMS: 3, PrefixLines: 4, SuffixLines: 5, Candidates: 6}
+		p := CompleteProfile{Endpoint: "http://h/infill", NPredict: 1, TMaxPromptMS: 2, TMaxPredictMS: 3, PrefixLines: 4, SuffixLines: 5, ExtraBuffers: 7, ExtraLines: 8, Candidates: 6}
 		assert.Equal(t, p, p.WithDefaults())
 	})
 }

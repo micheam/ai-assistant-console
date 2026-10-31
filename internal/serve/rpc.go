@@ -86,12 +86,14 @@ type initializeResult struct {
 }
 
 type profileInfo struct {
-	Name        string `json:"name"`
-	Model       string `json:"model"`
-	Endpoint    string `json:"endpoint"`
-	PrefixLines int    `json:"prefix_lines"`
-	SuffixLines int    `json:"suffix_lines"`
-	Candidates  int    `json:"candidates"`
+	Name         string `json:"name"`
+	Model        string `json:"model"`
+	Endpoint     string `json:"endpoint"`
+	PrefixLines  int    `json:"prefix_lines"`
+	SuffixLines  int    `json:"suffix_lines"`
+	ExtraBuffers int    `json:"extra_buffers"`
+	ExtraLines   int    `json:"extra_lines"`
+	Candidates   int    `json:"candidates"`
 }
 
 type cancelParams struct {

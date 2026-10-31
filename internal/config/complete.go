@@ -47,6 +47,13 @@ type CompleteProfile struct {
 	PrefixLines int `toml:"prefix_lines,omitempty"`
 	SuffixLines int `toml:"suffix_lines,omitempty"`
 
+	// ExtraBuffers is how many other open buffers an editor client should
+	// send as context, and ExtraLines how many lines of each (around the
+	// buffer's last cursor position). Both are upper bounds the editor
+	// applies; the daemon passes whatever it receives through.
+	ExtraBuffers int `toml:"extra_buffers,omitempty"`
+	ExtraLines   int `toml:"extra_lines,omitempty"`
+
 	// Candidates is how many suggestions one request generates when the
 	// client does not ask for a specific number.
 	Candidates int `toml:"candidates,omitempty"`
@@ -60,6 +67,8 @@ const (
 	DefaultCompleteTMaxPredictMS = 1000
 	DefaultCompletePrefixLines   = 256
 	DefaultCompleteSuffixLines   = 64
+	DefaultCompleteExtraBuffers  = 8
+	DefaultCompleteExtraLines    = 128
 	DefaultCompleteCandidates    = 1
 )
 
@@ -86,6 +95,8 @@ func (p CompleteProfile) WithDefaults() CompleteProfile {
 	setDefault(&p.TMaxPredictMS, DefaultCompleteTMaxPredictMS)
 	setDefault(&p.PrefixLines, DefaultCompletePrefixLines)
 	setDefault(&p.SuffixLines, DefaultCompleteSuffixLines)
+	setDefault(&p.ExtraBuffers, DefaultCompleteExtraBuffers)
+	setDefault(&p.ExtraLines, DefaultCompleteExtraLines)
 	setDefault(&p.Candidates, DefaultCompleteCandidates)
 	return p
 }
@@ -113,6 +124,8 @@ func (p CompleteProfile) validate() error {
 		"t_max_predict_ms": p.TMaxPredictMS,
 		"prefix_lines":     p.PrefixLines,
 		"suffix_lines":     p.SuffixLines,
+		"extra_buffers":    p.ExtraBuffers,
+		"extra_lines":      p.ExtraLines,
 		"candidates":       p.Candidates,
 	} {
 		if v < 0 {
