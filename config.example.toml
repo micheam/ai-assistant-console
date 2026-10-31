@@ -80,7 +80,8 @@ message = "You're aico, my personal AI assistant.You're here to help me with my 
 #   api_key_env      - name of the environment variable holding the API key
 #   n_predict        - max tokens per completion; the only cap on a
 #                      single-line suggestion                 (default: 128)
-#   t_max_prompt_ms  - time budget for prompt processing    (default: 500)
+#   t_max_prompt_ms  - sent as is, but llama-server does not implement it
+#                      yet, so prompt processing is not cut off (default: 500)
 #   t_max_predict_ms - stops generation at the next newline
 #                      once this time is exceeded            (default: 1000)
 #   prefix_lines     - lines before the cursor sent by the editor (default: 256)

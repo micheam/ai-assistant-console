@@ -37,9 +37,13 @@ type CompleteProfile struct {
 	// NPredict is the maximum number of tokens to generate per completion.
 	NPredict int `toml:"n_predict,omitempty"`
 
-	// TMaxPromptMS and TMaxPredictMS bound the time the backend may spend
-	// on prompt processing and on generation, in milliseconds.
-	TMaxPromptMS  int `toml:"t_max_prompt_ms,omitempty"`
+	// TMaxPromptMS is sent as the request's t_max_prompt_ms, in milliseconds.
+	// llama-server accepts the field but does not implement it yet, so it
+	// does not limit prompt processing.
+	TMaxPromptMS int `toml:"t_max_prompt_ms,omitempty"`
+
+	// TMaxPredictMS, in milliseconds, stops generation at the next newline
+	// once exceeded. It cannot shorten a single line; NPredict does that.
 	TMaxPredictMS int `toml:"t_max_predict_ms,omitempty"`
 
 	// PrefixLines and SuffixLines are how many lines before and after the
