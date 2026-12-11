@@ -98,3 +98,12 @@ message = "You're aico, my personal AI assistant.You're here to help me with my 
 # [complete.profiles.local]
 # endpoint = "http://127.0.0.1:8012/infill"
 # model = "qwen2.5-coder-7b"
+#
+# A second profile with room for a whole block, for editors that request one
+# on an explicit key (vim-aico: g:ai_assistant_complete_block_profile).
+#
+# [complete.profiles.block]
+# endpoint = "http://127.0.0.1:8012/infill"
+# model = "qwen2.5-coder-7b"
+# n_predict = 512
+# t_max_predict_ms = 15000
