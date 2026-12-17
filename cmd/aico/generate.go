@@ -27,7 +27,7 @@ import (
 // Both tags are embedded in the user's own message (not in a separate
 // system instruction), in the order: <context> block(s), then a <source>
 // block, then the user's actual request text. --context is resolved fresh
-// on every turn — including when resuming a session with --last/--session —
+// on every turn — including when resuming a session with --continue/--session —
 // so it can be added to or swapped out per turn, while --source identifies
 // the session's ongoing subject (see assistant.SourceInfo).
 const inputHandlingInstruction = `The user's message may include one or more <context>...</context> blocks
@@ -455,7 +455,7 @@ func sessionSystemMessage(conf *config.Config, system, personaName string) (stri
 // --context is intentionally NOT resolved here. Unlike the persona message,
 // it is not part of the session's fixed system instruction; it is resolved
 // per turn in doGenerate instead, so it can be added to or swapped out on
-// every invocation, including when resuming a session with --last/--session.
+// every invocation, including when resuming a session with --continue/--session.
 func buildSystemInstruction(personaMessage string) []*assistant.TextContent {
 	return []*assistant.TextContent{
 		assistant.NewTextContent(personaMessage),
@@ -485,27 +485,27 @@ type SessionMode int
 
 const (
 	SessionModeNew SessionMode = iota
-	SessionModeLast
+	SessionModeContinue
 	SessionModeExisting
 )
 
 func detectSessionMode(cmd *cli.Command) (SessionMode, error) {
 	givenSessionID := cmd.String(flagSessionID.Name)
-	useLast := cmd.Bool(flagLast.Name)
+	useContinue := cmd.Bool(flagContinue.Name)
 
-	if givenSessionID != "" && useLast {
-		return SessionMode(0), fmt.Errorf("--session and --last are mutually exclusive")
+	if givenSessionID != "" && useContinue {
+		return SessionMode(0), fmt.Errorf("--session and --continue are mutually exclusive")
 	}
 	if givenSessionID != "" {
 		return SessionModeExisting, nil
 	}
-	if useLast {
-		return SessionModeLast, nil
+	if useContinue {
+		return SessionModeContinue, nil
 	}
 	return SessionModeNew, nil
 }
 
-// loadSession resolves --session/--last/(neither) into the Session to
+// loadSession resolves --session/--continue/(neither) into the Session to
 // append this turn's message to.
 //
 // Only a brand-new session sets up the persona and model: --persona, --system
@@ -526,7 +526,7 @@ func loadSession(ctx context.Context, cmd *cli.Command) (*assistant.Session, err
 	givenSessionID := cmd.String(flagSessionID.Name)
 
 	switch sessMode {
-	case SessionModeLast:
+	case SessionModeContinue:
 		return assistant.LoadLatestSession(conf.GetSessionDir())
 	case SessionModeExisting:
 		return assistant.LoadSession(conf.GetSessionDir(), givenSessionID)

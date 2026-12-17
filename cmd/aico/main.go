@@ -46,7 +46,7 @@ func run(args []string) error {
 			flagModel,
 
 			flagSessionID,
-			flagLast,
+			flagContinue,
 			flagNoStream,
 			flagPersona,
 			flagSystemPrompt,
@@ -125,9 +125,9 @@ var (
 		Name:  "tool",
 		Usage: "enable a client-side tool by name (available: propose_edit); repeatable",
 	}
-	flagLast = &cli.BoolFlag{
-		Name:  "last",
-		Usage: "resume the most recent session",
+	flagContinue = &cli.BoolFlag{
+		Name:  "continue",
+		Usage: "continue the most recent session",
 	}
 
 	//

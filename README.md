@@ -156,7 +156,7 @@ GLOBAL OPTIONS:
    --json                                                       Output in JSON format (default: false)
    --model string, -m string                                    Model to use (e.g., 'gpt-4o' or 'openai:gpt-4o' for explicit provider)
    --session ID                                                 session ID for conversation history
-   --last                                                       resume the most recent session (default: false)
+   --continue                                                   continue the most recent session (default: false)
    --no-stream                                                  disable streaming output (default: false)
    --persona string, -p string                                  The persona to use (default: "default")
    --system string                                              system prompt for a new session; replaces the persona message
@@ -237,18 +237,18 @@ Only one `@-` may be used per invocation (across `--source` and all `--context` 
 
 ### Chat Sessions
 
-Conversation history is stored as sessions. Use `--last` to continue the most recent conversation, or `--session` to resume a specific one:
+Conversation history is stored as sessions. Use `--continue` to continue the most recent conversation, or `--session` to resume a specific one:
 
 ```bash
 $ aico "What are goroutines?"
-$ aico --last "Show me an example"
+$ aico --continue "Show me an example"
 ```
 
 `--context` is resolved fresh on every turn, so you can add or swap it freely when resuming a session:
 
 ```bash
 $ aico --source=@main.go "Review this file"
-$ aico --last --context=@CHANGELOG.md "Given the changelog, is this still accurate?"
+$ aico --continue --context=@CHANGELOG.md "Given the changelog, is this still accurate?"
 ```
 
 `--source`, on the other hand, identifies the session's ongoing subject: the file/label from the first turn that supplies one is recorded on the session (see `session show`) and isn't overwritten by later turns.
