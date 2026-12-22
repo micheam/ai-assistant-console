@@ -44,10 +44,10 @@ model = "claude-haiku-5-5"
 #                (e.g. a non-reasoning OpenAI model) results in an API error.
 #   max_tokens - maximum number of output tokens per generation.
 #
-# [models."claude-opus-5-5"]
+# [models."claude-sonnet-5-6"]
 # effort = "high"
 #
-# [models."claude-opus-5"]
+# [models."claude-opus-5-6"]
 # effort = "anthropic:xhigh"
 # max_tokens = 65536
 #
