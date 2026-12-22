@@ -46,9 +46,18 @@ const (
 //     * Pricing: $10/MTok input, $50/MTok output
 //     * Supports 1M context window and 128K max output
 //
-// Claude Opus 5.5:
+// Claude Opus 5.6:
 //
 //     * The latest Opus model for long-running agentic coding and knowledge work
+//     * Successor to Claude Opus 5.5
+//     * Supports adaptive thinking (always on) and effort control (default: medium)
+//     * Pricing: $4/MTok input, $20/MTok output
+//     * Supports 1M context window and 128K max output
+//     * Requires 30-day data retention
+//
+// Claude Opus 5.5:
+//
+//     * The Opus model for long-running agentic coding and knowledge work
 //     * Successor to Claude Opus 5
 //     * Supports adaptive thinking (always on) and effort control
 //     * Pricing: $4/MTok input, $20/MTok output
@@ -68,6 +77,14 @@ const (
 //     * Top-tier results in reasoning, coding, multilingual tasks, and long-context handling
 //     * Supports adaptive thinking and effort control
 //     * Pricing: $5/MTok input, $25/MTok output
+//     * Supports 1M context window and 128K max output
+//
+// Claude Sonnet 5.6:
+//
+//     * The best combination of speed and intelligence
+//     * Successor to Claude Sonnet 5.5
+//     * Supports adaptive thinking (always on) and effort control (default: medium)
+//     * Pricing: $2/MTok input, $10/MTok output
 //     * Supports 1M context window and 128K max output
 //
 // Claude Sonnet 5.5:
@@ -101,9 +118,11 @@ func AvailableModels() []assistant.ModelDescriptor {
 	return []assistant.ModelDescriptor{
 		&ClaudeFable5_1{},
 		&ClaudeFable5{},
+		&ClaudeOpus5_6{},
 		&ClaudeOpus5_5{},
 		&ClaudeOpus5{},
 		&ClaudeOpus4_8{},
+		&ClaudeSonnet5_6{},
 		&ClaudeSonnet5_5{},
 		&ClaudeSonnet5{},
 		&ClaudeHaiku5_5{},
@@ -138,12 +157,16 @@ func selectModel(modelName string) (assistant.GenerativeModel, bool) {
 		return &ClaudeFable5_1{}, true
 	case "claude-fable-5":
 		return &ClaudeFable5{}, true
+	case "claude-opus-5-6":
+		return &ClaudeOpus5_6{}, true
 	case "claude-opus-5-5":
 		return &ClaudeOpus5_5{}, true
 	case "claude-opus-5":
 		return &ClaudeOpus5{}, true
 	case "claude-opus-4-8":
 		return &ClaudeOpus4_8{}, true
+	case "claude-sonnet-5-6":
+		return &ClaudeSonnet5_6{}, true
 	case "claude-sonnet-5-5":
 		return &ClaudeSonnet5_5{}, true
 	case "claude-sonnet-5":
@@ -172,12 +195,16 @@ func NewGenerativeModel(modelName, apiKey string) (assistant.GenerativeModel, er
 		return NewClaudeFable5_1(&client), nil
 	case "claude-fable-5":
 		return NewClaudeFable5(&client), nil
+	case "claude-opus-5-6":
+		return NewClaudeOpus5_6(&client), nil
 	case "claude-opus-5-5":
 		return NewClaudeOpus5_5(&client), nil
 	case "claude-opus-5":
 		return NewClaudeOpus5(&client), nil
 	case "claude-opus-4-8":
 		return NewClaudeOpus4_8(&client), nil
+	case "claude-sonnet-5-6":
+		return NewClaudeSonnet5_6(&client), nil
 	case "claude-sonnet-5-5":
 		return NewClaudeSonnet5_5(&client), nil
 	case "claude-sonnet-5":

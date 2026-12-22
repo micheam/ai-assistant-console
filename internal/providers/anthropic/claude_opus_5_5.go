@@ -29,7 +29,7 @@ func NewClaudeOpus5_5(client *anthropic.Client) *ClaudeOpus5_5 { return &ClaudeO
 func (m *ClaudeOpus5_5) Provider() string                      { return ProviderName }
 func (m *ClaudeOpus5_5) Name() string                          { return ModelNameClaudeOpus5_5 }
 func (m *ClaudeOpus5_5) Description() string {
-	return `Claude Opus 5.5 is the latest Opus model for long-running agentic coding and
+	return `Claude Opus 5.5 is the Opus model for long-running agentic coding and
 knowledge work, the successor to Claude Opus 5. Supports adaptive thinking
 (always on) and effort control.
 Pricing: $4/MTok input, $20/MTok output.
