@@ -166,6 +166,20 @@ func TestDetectProviderByModelSpec(t *testing.T) {
 			wantFound:     true,
 		},
 		{
+			name:          "alias opus resolves to the latest Opus",
+			spec:          "opus",
+			wantProvider:  "anthropic",
+			wantModelName: "claude-opus-5-6",
+			wantFound:     true,
+		},
+		{
+			name:          "alias sonnet resolves to the latest Sonnet",
+			spec:          "sonnet",
+			wantProvider:  "anthropic",
+			wantModelName: "claude-sonnet-5-6",
+			wantFound:     true,
+		},
+		{
 			name:      "alias is scoped to its provider",
 			spec:      "openai:fable",
 			wantFound: false,
