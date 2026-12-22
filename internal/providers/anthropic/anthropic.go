@@ -141,8 +141,8 @@ func DescribeModel(modelName string) (desc string, found bool) {
 // family. Every target must be a non-deprecated entry of AvailableModels.
 var aliases = map[string]string{
 	"fable":  ModelNameClaudeFable5_1,
-	"opus":   ModelNameClaudeOpus5_5,
-	"sonnet": ModelNameClaudeSonnet5_5,
+	"opus":   ModelNameClaudeOpus5_6,
+	"sonnet": ModelNameClaudeSonnet5_6,
 	"haiku":  ModelNameClaudeHaiku5_5,
 }
 

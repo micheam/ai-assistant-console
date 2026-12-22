@@ -303,10 +303,10 @@ openai:gpt-6-luna (luna)
 You can tune `effort` and `max_tokens` per model in `config.toml`. Only models listed there get any settings; everything else runs on the provider's defaults.
 
 ```toml
-[models."claude-opus-5-5"]
+[models."claude-sonnet-5-6"]
 effort = "high"
 
-[models."claude-opus-5"]
+[models."claude-opus-5-6"]
 effort = "anthropic:xhigh"
 max_tokens = 65536
 
@@ -316,6 +316,7 @@ effort = "high"
 
 - Always quote the key: model names may contain `.` or `:`.
 - `effort` accepts `low`, `medium` and `high`, which every provider understands. Prefix a provider-specific value with its provider (`anthropic:xhigh`, `openai:minimal`) to pass it through as-is.
+- Claude Opus 5.6 and Claude Sonnet 5.6 run at `medium` when `effort` is not set. Claude Sonnet 5.5 defaults to `high`, so set `effort = "high"` as above to keep that level on Claude Sonnet 5.6.
 - Configuring `effort` for a model that doesn't support it (for example a non-reasoning OpenAI model) results in an API error.
 
 ### Persona Management
