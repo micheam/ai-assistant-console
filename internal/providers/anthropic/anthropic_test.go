@@ -328,6 +328,24 @@ func TestStreamContent_Refusal_ReturnsErrRefusal(t *testing.T) {
 	require.True(t, errors.Is(streamErr, assistant.ErrRefusal))
 }
 
+func TestAvailableModels_AreRegistered(t *testing.T) {
+	names := make([]string, 0, len(AvailableModels()))
+	for _, d := range AvailableModels() {
+		names = append(names, d.Name())
+		t.Run(d.Name(), func(t *testing.T) {
+			selected, ok := selectModel(d.Name())
+			require.True(t, ok, "missing from selectModel")
+			require.Equal(t, d.Name(), selected.Name())
+
+			created, err := NewGenerativeModel(d.Name(), "dummy")
+			require.NoError(t, err)
+			require.Equal(t, d.Name(), created.Name())
+		})
+	}
+	require.Contains(t, names, "claude-opus-5-6")
+	require.Contains(t, names, "claude-sonnet-5-6")
+}
+
 func TestAliases_PointToSupportedModels(t *testing.T) {
 	for alias, target := range Aliases() {
 		t.Run(alias, func(t *testing.T) {
