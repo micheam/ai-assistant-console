@@ -1,7 +1,7 @@
 # vim-aico 側で検討してほしい変更
 
 `aico` 本体の `--source` / `--context` 設計方針への追従（`feature/source-context-alignment` ブランチ）に伴い、
-[vim-aico](https://github.com/micheam/vim-aico)（private リポジトリ）側で検討・対応してほしい変更点をまとめる。
+[vim-aico](https://github.com/micheam/vim-aico) 側で検討・対応してほしい変更点をまとめる。
 このドキュメントは指示のみで、vim-aico 自体のコードは変更していない。
 
 対象コミット時点の vim-aico: `autoload/ai_assistant.vim`（`c06d636`）。
@@ -73,7 +73,7 @@ cmd->add('--source')->add($'{bufname_label}:@-')
 
 ## 5. `--session <id> <prompt>` 系のフローで `--context` が効くようになった
 
-これまで `--last` / `--session` / `session resume` で会話を再開する際、`--context` は無視されていた。今回の変更で `--context` は毎ターン解決されるようになったため、`ContinueConversation`（`ai_assistant.vim:396` 付近、`BuildCommand(['--session', session_id, prompt])` を呼ぶ箇所）から `--context` を追加で渡せば、フォローアップの質問に資料を添付できる。現状 vim-aico はこの経路で `--context` を渡していないため、対応は完全に任意。
+これまで `--continue` / `--session` / `session resume` で会話を再開する際、`--context` は無視されていた。今回の変更で `--context` は毎ターン解決されるようになったため、`ContinueConversation`（`ai_assistant.vim:396` 付近、`BuildCommand(['--session', session_id, prompt])` を呼ぶ箇所）から `--context` を追加で渡せば、フォローアップの質問に資料を添付できる。現状 vim-aico はこの経路で `--context` を渡していないため、対応は完全に任意。
 
 ---
 
