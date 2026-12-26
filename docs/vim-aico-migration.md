@@ -1,7 +1,7 @@
 # vim-aico 側で検討してほしい変更
 
 `aico` 本体の `--source` / `--context` 設計方針への追従（`feature/source-context-alignment` ブランチ）に伴い、
-[vim-aico](https://github.com/micheam/vim-aico)（private リポジトリ）側で検討・対応してほしい変更点をまとめる。
+[vim-aico](https://github.com/micheam/vim-aico) 側で検討・対応してほしい変更点をまとめる。
 このドキュメントは指示のみで、vim-aico 自体のコードは変更していない。
 
 対象コミット時点の vim-aico: `autoload/ai_assistant.vim`（`c06d636`）。
